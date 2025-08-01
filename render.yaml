@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: invoice-ninja
+    env: docker
+    repo: https://github.com/TON-USERNAME/invoice-ninja-render
+    branch: main
+    dockerfilePath: dockerfiles/Dockerfile
+    plan: free
+    envVars:
+      - key: APP_URL
+        value: https://ton-sous-domaine.onrender.com
+      - key: DB_HOST
+        fromService:
+          type: pserv
+          name: mysql-ninja
+          property: host
+      - key: DB_DATABASE
+        value: ninja
+      - key: DB_USERNAME
+        value: ninja
+      - key: DB_PASSWORD
+        fromService:
+          type: pserv
+          name: mysql-ninja
+          property: password
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: MAIL_MAILER
+        value: log
+
+databases:
+  - name: mysql-ninja
+    databaseName: ninja
+    user: ninja
